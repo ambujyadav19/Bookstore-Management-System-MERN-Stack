@@ -1,0 +1,226 @@
+{
+  "info": {
+    "_postman_id": "b3e94a82-3d5f-4d92-91f8-bookstore001",
+    "name": "Bookstore Management System REST API",
+    "description": "Complete collection for testing the Bookstore Management System REST API endpoints, including authentication, book catalog CRUD, customer order placement, order management, and admin dashboard metrics.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bookId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication & Users",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@bookstore.com\",\n  \"password\": \"adminPassword123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login" }
+          }
+        },
+        {
+          "name": "Customer Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@bookstore.com\",\n  \"password\": \"customerPassword123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login" }
+          }
+        },
+        {
+          "name": "Register New Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Reader\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"alicePass123\",\n  \"role\": \"customer\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/register" }
+          }
+        },
+        {
+          "name": "Get Current User Profile (/api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get All Books (with search & filters)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books?page=1&limit=10&genre=Technology&sort=price-asc"
+            }
+          }
+        },
+        {
+          "name": "Get Featured Books",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/books/featured" }
+          }
+        },
+        {
+          "name": "Get Genres List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/books/genres" }
+          }
+        },
+        {
+          "name": "Get Single Book By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/books/{{bookId}}" }
+          }
+        },
+        {
+          "name": "Create Book (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Refactoring: Improving the Design of Existing Code\",\n  \"author\": \"Martin Fowler\",\n  \"price\": 42.50,\n  \"genre\": \"Technology\",\n  \"stock\": 15,\n  \"ISBN\": \"978-0134757599\",\n  \"description\": \"For more than twenty years, serious programmers have relied on Martin Fowler's Refactoring to improve the design of existing code and to improve software maintainability.\",\n  \"image\": \"https://images.unsplash.com/photo-1532012164546-f432f2e3777a?auto=format&fit=crop&q=80&w=600\",\n  \"rating\": 4.9,\n  \"featured\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/books" }
+          }
+        },
+        {
+          "name": "Update Book (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 39.99,\n  \"stock\": 20\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/books/{{bookId}}" }
+          }
+        },
+        {
+          "name": "Delete Book (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/books/{{bookId}}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Place Order (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"book\": \"{{bookId}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"customerDetails\": {\n    \"name\": \"Jane Customer\",\n    \"email\": \"customer@bookstore.com\",\n    \"phone\": \"+91 9876543210\",\n    \"address\": {\n      \"street\": \"123 Park Avenue\",\n      \"city\": \"Bengaluru\",\n      \"state\": \"Karnataka\",\n      \"zipCode\": \"560001\",\n      \"country\": \"India\"\n    }\n  },\n  \"paymentMethod\": \"Credit Card\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders" }
+          }
+        },
+        {
+          "name": "Get My Orders (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/orders/my-orders" }
+          }
+        },
+        {
+          "name": "Get All Orders (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/orders" }
+          }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}" }
+          }
+        },
+        {
+          "name": "Update Order Status (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Shipped\",\n  \"paymentStatus\": \"Completed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status" }
+          }
+        },
+        {
+          "name": "Get Admin Dashboard Stats (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/stats" }
+          }
+        }
+      ]
+    }
+  ]
+}
