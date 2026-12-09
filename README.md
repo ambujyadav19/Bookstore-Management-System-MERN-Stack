@@ -180,7 +180,7 @@ cd ..
 Create or verify `.env` in `backend/.env`:
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://ambujyadav19:Aryan12345@cluster0.iw3ghyp.mongodb.net/bookstore_db?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://cluster0.iw3ghyp.mongodb.net/bookstore_db?retryWrites=true&w=majority
 JWT_SECRET=bookstore_super_secret_jwt_key_2026_skybrisk
 NODE_ENV=development
 ```
